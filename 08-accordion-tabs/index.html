@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="WAI-ARIA tabs pattern and native HTML <details> accordion showcase with URL hash deep linking, exclusive mode toggle, and searchable entries.">
+  <title>Forma Docs — ARIA Tabs &amp; Native Accordion System</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('forma-tabs-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {
+        // Storage unavailable.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#tabs-section">Skip to documentation tabs</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Forma Pattern Explorer</h1>
+        <p class="subtitle">WAI-ARIA Tabs + native <code>&lt;details&gt;</code> accordions + URL hash deep links</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-outline" id="theme-btn" aria-label="Cycle theme (current: system)">
+          Theme: <span id="theme-label">System</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <section class="card" id="tabs-section" aria-labelledby="tabs-heading">
+      <div class="section-head">
+        <div>
+          <span class="kicker">WAI-ARIA Tabs Pattern</span>
+          <h2 id="tabs-heading">Platform Reference</h2>
+        </div>
+        <p class="hash-pill">Active hash: <code id="hash-readout">#tab=architecture</code></p>
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="Documentation topics" id="doc-tablist">
+        <button type="button" role="tab" id="tab-architecture" aria-controls="panel-architecture" aria-selected="true" data-tab="architecture">Architecture</button>
+        <button type="button" role="tab" id="tab-css" aria-controls="panel-css" aria-selected="false" data-tab="css" tabindex="-1">CSS &amp; Layout</button>
+        <button type="button" role="tab" id="tab-a11y" aria-controls="panel-a11y" aria-selected="false" data-tab="a11y" tabindex="-1">Accessibility</button>
+        <button type="button" role="tab" id="tab-perf" aria-controls="panel-perf" aria-selected="false" data-tab="perf" tabindex="-1">Performance</button>
+      </div>
+
+      <div class="tabpanels">
+        <section class="tabpanel" id="panel-architecture" role="tabpanel" aria-labelledby="tab-architecture" tabindex="0">
+          <h3>Zero-Framework Module Boundaries</h3>
+          <p>Structure each widget with declarative HTML landmarks, isolated CSS cascade layers, and ES module state controllers. Avoid global variables so components compose cleanly.</p>
+          <ul class="bullet-list">
+            <li>Keep markup functional before JavaScript hydrates interactive controls.</li>
+            <li>Use URL hashes to preserve shareable deep links across reloads.</li>
+            <li>Separate pure data filtering from DOM update functions.</li>
+          </ul>
+        </section>
+
+        <section class="tabpanel" id="panel-css" role="tabpanel" aria-labelledby="tab-css" tabindex="0" hidden>
+          <h3>Modern CSS Tokens &amp; Logical Properties</h3>
+          <p>Adopt <code>light-dark()</code>, <code>@layer</code>, and CSS nesting to remove pre-processor build steps while retaining maintainable theme overrides.</p>
+          <ul class="bullet-list">
+            <li>Prefer <code>inline-size</code>, <code>margin-block</code>, and <code>padding-inline</code> for internationalization readiness.</li>
+            <li>Animate <code>&lt;details&gt;</code> disclosures smoothly while honoring <code>prefers-reduced-motion</code>.</li>
+            <li>Use <code>:focus-visible</code> rings with high-contrast offset halos.</li>
+          </ul>
+        </section>
+
+        <section class="tabpanel" id="panel-a11y" role="tabpanel" aria-labelledby="tab-a11y" tabindex="0" hidden>
+          <h3>Keyboard Choreography &amp; Semantics</h3>
+          <p>Tabs support roving <code>tabindex</code> with <code>ArrowLeft</code>, <code>ArrowRight</code>, <code>Home</code>, and <code>End</code> keys, while accordions leverage native <code>&lt;details&gt;</code> semantics.</p>
+          <ul class="bullet-list">
+            <li>Screen readers automatically announce expanded/collapsed state on <code>&lt;summary&gt;</code>.</li>
+            <li>Deep links scroll directly to the requested accordion item and open it cleanly.</li>
+            <li>All interactive controls meet 4.5:1 text contrast in both light and dark modes.</li>
+          </ul>
+        </section>
+
+        <section class="tabpanel" id="panel-perf" role="tabpanel" aria-labelledby="tab-perf" tabindex="0" hidden>
+          <h3>Fast First Paint &amp; Low INP</h3>
+          <p>Zero runtime dependencies mean sub-5KB payloads, instantaneous first contentful paint, and responsive interactions without virtual DOM diffing overhead.</p>
+          <ul class="bullet-list">
+            <li>Debounce live search inputs to avoid redundant DOM mutations.</li>
+            <li>Batch node replacement via <code>replaceChildren()</code>.</li>
+            <li>Avoid forced synchronous layout reads inside event loops.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="card" id="accordion-section" aria-labelledby="accordion-heading">
+      <div class="accordion-toolbar">
+        <div>
+          <span class="kicker">Native &lt;details&gt; Accordion</span>
+          <h2 id="accordion-heading">Deep-Linkable Knowledge Base</h2>
+        </div>
+
+        <div class="toolbar-controls">
+          <label class="mode-toggle">
+            <input type="checkbox" id="exclusive-toggle">
+            <span>Exclusive single-open (<code>name</code> attr)</span>
+          </label>
+          <div class="btn-group">
+            <button type="button" class="btn-outline btn-sm" id="expand-all-btn">Expand All</button>
+            <button type="button" class="btn-outline btn-sm" id="collapse-all-btn">Collapse All</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <label class="visually-hidden" for="accordion-search">Search knowledge base</label>
+        <input id="accordion-search" type="search" placeholder="Filter accordion items (e.g., hash, keyboard, details)..." autocomplete="off">
+        <span class="status-feedback" id="copy-link-feedback" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="accordion-list" id="accordion-list"></div>
+
+      <div class="empty-state" id="accordion-empty" hidden>
+        <p>No accordion entries matched your search.</p>
+        <button type="button" class="btn-outline btn-sm" id="reset-search-btn">Clear Search</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

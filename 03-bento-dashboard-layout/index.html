@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-theme="system" data-accent="cobalt" data-frost="frosted">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Glassmorphism bento dashboard layout powered by CSS Grid, container queries, color-mix(), and interactive productivity widgets.">
+  <title>AuroraOS Bento — Glassmorphism Grid Dashboard</title>
+  <script>
+    (() => {
+      try {
+        const raw = localStorage.getItem('aurora-bento-prefs');
+        if (raw) {
+          const prefs = JSON.parse(raw);
+          if (prefs.theme) document.documentElement.dataset.theme = prefs.theme;
+          if (prefs.accent) document.documentElement.dataset.accent = prefs.accent;
+          if (prefs.frost) document.documentElement.dataset.frost = prefs.frost;
+        }
+      } catch {
+        // Ignore storage restrictions.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#bento-main">Skip to dashboard</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand-group">
+        <span class="brand-logo" aria-hidden="true">◆</span>
+        <div>
+          <h1>AuroraOS Bento</h1>
+          <p class="subtitle">CSS Grid + <code>@container</code> glassmorphism workspace</p>
+        </div>
+      </div>
+
+      <div class="toolbar" role="toolbar" aria-label="Dashboard layout and theme controls">
+        <div class="segmented" role="group" aria-label="Grid layout preset">
+          <button type="button" class="seg-btn is-active" data-layout="editorial" aria-pressed="true">Editorial</button>
+          <button type="button" class="seg-btn" data-layout="compact" aria-pressed="false">Compact</button>
+          <button type="button" class="seg-btn" data-layout="focus" aria-pressed="false">Wide Focus</button>
+        </div>
+
+        <button type="button" class="pill-btn" id="customize-btn" popovertarget="tile-popover" aria-haspopup="true">
+          Customize Tiles
+        </button>
+
+        <button type="button" class="pill-btn" id="theme-btn" aria-label="Cycle theme (current: system)">
+          Theme: <span id="theme-label">System</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="tile-popover" popover class="tile-popover" aria-label="Toggle dashboard tiles">
+    <h2>Visible Bento Tiles</h2>
+    <p class="popover-hint">Show or hide tiles. Changes persist automatically.</p>
+    <div class="tile-toggles" id="tile-toggles"></div>
+    <div class="popover-actions">
+      <button type="button" class="pill-btn" id="show-all-tiles">Restore All</button>
+      <button type="button" class="pill-btn" popovertarget="tile-popover" popovertargetaction="hide">Done</button>
+    </div>
+  </div>
+
+  <main id="bento-main" class="shell main-area">
+    <section class="bento-grid" id="bento-grid" data-layout="editorial" aria-label="Bento widgets">
+      <!-- Tile 1: Focus Timer -->
+      <article class="bento-tile tile-focus" data-tile-id="focus">
+        <div class="tile-inner focus-layout">
+          <div class="tile-head">
+            <span class="tile-kicker">Deep Work</span>
+            <h2>Focus Timer</h2>
+          </div>
+
+          <div class="ring-wrap">
+            <svg class="focus-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+              <circle class="ring-progress" id="ring-progress" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <output class="timer-readout" id="timer-readout" aria-live="off">25:00</output>
+          </div>
+
+          <div class="focus-actions">
+            <button type="button" class="accent-btn" id="timer-toggle">Start</button>
+            <button type="button" class="pill-btn" id="timer-reset">Reset</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tile 2: Weekly Velocity -->
+      <article class="bento-tile tile-metrics" data-tile-id="metrics">
+        <div class="tile-inner">
+          <div class="tile-head row-between">
+            <div>
+              <span class="tile-kicker">Weekly Output</span>
+              <h2>Velocity Pulse</h2>
+            </div>
+            <div class="mini-tabs" role="group" aria-label="Metric dataset">
+              <button type="button" class="mini-tab is-active" data-metric="shipped" aria-pressed="true">Shipped</button>
+              <button type="button" class="mini-tab" data-metric="focus" aria-pressed="false">Focus Hrs</button>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="velocity-svg" viewBox="0 0 350 130" role="img" aria-label="7-day velocity bar chart"></svg>
+          </div>
+          <p class="tile-foot" id="velocity-summary">19 tasks shipped this week · Peak on Thursday</p>
+        </div>
+      </article>
+
+      <!-- Tile 3: Active Checklist -->
+      <article class="bento-tile tile-tasks" data-tile-id="tasks">
+        <div class="tile-inner">
+          <div class="tile-head row-between">
+            <div>
+              <span class="tile-kicker">Today</span>
+              <h2>Sprint Checklist</h2>
+            </div>
+            <span class="count-pill" id="task-counter">0 / 0</span>
+          </div>
+
+          <form class="task-form" id="task-form">
+            <label class="visually-hidden" for="new-task-input">Add a task</label>
+            <input id="new-task-input" type="text" placeholder="Add sprint task..." maxlength="80" autocomplete="off">
+            <button type="submit" class="accent-btn">Add</button>
+          </form>
+
+          <ul class="task-list" id="task-list"></ul>
+          <p class="empty-inline" id="task-empty" hidden>All clear! Add a task above to track today's sprint.</p>
+        </div>
+      </article>
+
+      <!-- Tile 4: Glass & Surface Lab -->
+      <article class="bento-tile tile-glass" data-tile-id="glass">
+        <div class="tile-inner glass-lab-layout">
+          <div class="tile-head">
+            <span class="tile-kicker">Surface Engine</span>
+            <h2>Glass &amp; Accent Lab</h2>
+            <p class="tile-copy">Tune backdrop blur intensity and OKLCH-mixed accent tokens across every glass tile.</p>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-block">
+              <span class="control-label">Frost Level</span>
+              <div class="chip-row" role="group" aria-label="Glass frost level">
+                <button type="button" class="chip-btn" data-frost="crisp">Crisp</button>
+                <button type="button" class="chip-btn is-active" data-frost="frosted">Frosted</button>
+                <button type="button" class="chip-btn" data-frost="crystal">Crystal</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Accent Hue</span>
+              <div class="chip-row" role="group" aria-label="Accent color">
+                <button type="button" class="chip-btn is-active" data-accent="cobalt">Cobalt</button>
+                <button type="button" class="chip-btn" data-accent="emerald">Emerald</button>
+                <button type="button" class="chip-btn" data-accent="amber">Amber</button>
+                <button type="button" class="chip-btn" data-accent="rose">Rose</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tile 5: Quick Scratchpad -->
+      <article class="bento-tile tile-notes" data-tile-id="notes">
+        <div class="tile-inner">
+          <div class="tile-head row-between">
+            <div>
+              <span class="tile-kicker">Autosaved</span>
+              <h2>Quick Capture</h2>
+            </div>
+            <button type="button" class="pill-btn btn-xs" id="clear-note-btn">Clear</button>
+          </div>
+          <label class="visually-hidden" for="scratchpad-input">Quick capture notes</label>
+          <textarea id="scratchpad-input" rows="4" placeholder="Capture architecture notes, reminders, or meeting bullets..."></textarea>
+          <p class="tile-foot" id="note-meta">0 characters · Saved locally</p>
+        </div>
+      </article>
+
+      <!-- Tile 6: Local Clock & Status -->
+      <article class="bento-tile tile-clock" data-tile-id="clock">
+        <div class="tile-inner clock-layout">
+          <div>
+            <span class="tile-kicker">Environment</span>
+            <p class="clock-time" id="local-clock">--:--</p>
+            <p class="tile-foot" id="local-date">Loading local date...</p>
+          </div>
+          <div class="status-controls">
+            <span class="net-badge" id="network-status">Checking connection...</span>
+            <label class="visually-hidden" for="presence-select">Presence status</label>
+            <select id="presence-select">
+              <option value="deep-work">In Deep Work</option>
+              <option value="available">Available</option>
+              <option value="reviewing">Reviewing PRs</option>
+            </select>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="empty-board" id="empty-board" hidden>
+      <h2>No Bento Tiles Visible</h2>
+      <p>You hid every tile from the dashboard grid. Restore the default layout to bring widgets back.</p>
+      <button type="button" class="accent-btn" id="restore-board-btn">Restore All Tiles</button>
+    </section>
+  </main>
+</body>
+</html>

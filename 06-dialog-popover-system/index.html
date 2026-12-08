@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Accessible modal, toast, and popover overlay system built with native HTML <dialog>, the Popover API, and automated focus management.">
+  <title>Top-Layer Overlay Kit — Dialog, Popover &amp; Toast System</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('overlay-kit-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {
+        // Storage unavailable.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to overlay controls</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Top-Layer Overlay Kit</h1>
+        <p class="subtitle">Native <code>&lt;dialog&gt;</code>, Popover API, toast queue, and focus restoration</p>
+      </div>
+      <button type="button" class="btn-outline" id="theme-btn" aria-label="Cycle theme (current: system)">
+        Theme: <span id="theme-label">System</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-grid">
+    <!-- Native Dialog Showcase -->
+    <section class="card" aria-labelledby="dialogs-title">
+      <div class="card-head">
+        <span class="kicker">Native Top Layer</span>
+        <h2 id="dialogs-title">1. Modal &amp; Non-Modal Dialogs</h2>
+        <p class="muted">Built-in <code>Escape</code> dismissal, backdrop click handling, <code>returnValue</code> results, and focus restoration.</p>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="open-form-dialog">Create Project Modal</button>
+        <button type="button" class="btn-danger" id="open-confirm-dialog">Delete Workspace Confirm</button>
+        <button type="button" class="btn-outline" id="open-nonmodal-dialog">Non-Modal Inspector</button>
+      </div>
+
+      <div class="project-list-wrap">
+        <div class="row-between">
+          <h3>Created Items</h3>
+          <span class="badge" id="item-count">2 items</span>
+        </div>
+        <ul class="item-list" id="item-list"></ul>
+        <p class="empty-note" id="items-empty" hidden>All items were removed. Use "Create Project Modal" to add one.</p>
+      </div>
+    </section>
+
+    <!-- Popover API Showcase -->
+    <section class="card" aria-labelledby="popovers-title">
+      <div class="card-head">
+        <span class="kicker">HTML Popover API</span>
+        <h2 id="popovers-title">2. Auto &amp; Manual Popovers</h2>
+        <p class="muted">Zero-JS open/close wiring via <code>popover</code> and <code>popovertarget</code>, enhanced with keyboard menu navigation.</p>
+      </div>
+
+      <div class="popover-playground">
+        <div class="popover-anchor-group">
+          <button type="button" class="btn-outline" id="menu-popover-btn" popovertarget="actions-popover" aria-haspopup="menu">
+            Actions Menu (Auto) ▾
+          </button>
+          <div id="actions-popover" popover="auto" class="popover-panel" role="menu" aria-label="Quick actions">
+            <button type="button" role="menuitem" class="menu-item-btn" data-action="Duplicate view">Duplicate view</button>
+            <button type="button" role="menuitem" class="menu-item-btn" data-action="Export JSON">Export JSON</button>
+            <button type="button" role="menuitem" class="menu-item-btn" data-action="Share link">Copy share link</button>
+          </div>
+        </div>
+
+        <div class="popover-anchor-group">
+          <button type="button" class="btn-outline" popovertarget="help-popover">
+            Keyboard Help Tip
+          </button>
+          <div id="help-popover" popover="auto" class="popover-panel info-popover">
+            <strong>Light-Dismiss Enabled</strong>
+            <p>Click outside or press <kbd>Esc</kbd> to dismiss any <code>popover="auto"</code> layer automatically.</p>
+          </div>
+        </div>
+
+        <div class="popover-anchor-group">
+          <button type="button" class="btn-primary" popovertarget="manual-popover" popovertargetaction="show">
+            Open Manual Status Popover
+          </button>
+          <div id="manual-popover" popover="manual" class="popover-panel manual-popover">
+            <div class="row-between">
+              <strong>Manual Popover</strong>
+              <button type="button" class="btn-outline btn-xs" popovertarget="manual-popover" popovertargetaction="hide" aria-label="Close manual popover">Close</button>
+            </div>
+            <p><code>popover="manual"</code> stays visible across outside clicks until explicitly dismissed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Queue Showcase -->
+    <section class="card" aria-labelledby="toasts-title">
+      <div class="card-head">
+        <span class="kicker">Live Region Queue</span>
+        <h2 id="toasts-title">3. Accessible Toast System</h2>
+        <p class="muted">Auto-expiring toast notifications that pause timers on hover/focus and announce cleanly to screen readers.</p>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-outline" data-toast-kind="info">Info Toast</button>
+        <button type="button" class="btn-outline" data-toast-kind="success">Success Toast</button>
+        <button type="button" class="btn-outline" data-toast-kind="warning">Warning Toast</button>
+        <button type="button" class="btn-outline" data-toast-kind="error">Error Toast</button>
+        <button type="button" class="btn-outline" id="clear-toasts-btn">Clear Queue</button>
+      </div>
+    </section>
+
+    <!-- Focus & ReturnValue Telemetry -->
+    <section class="card" aria-labelledby="telemetry-title">
+      <div class="card-head">
+        <span class="kicker">Focus Choreography</span>
+        <h2 id="telemetry-title">4. Focus &amp; Overlay State</h2>
+      </div>
+      <dl class="telemetry-grid">
+        <div>
+          <dt>Active Focused Element</dt>
+          <dd id="active-focus-readout">body</dd>
+        </div>
+        <div>
+          <dt>Last Dialog Return Value</dt>
+          <dd id="return-value-readout">None yet</dd>
+        </div>
+        <div>
+          <dt>Queued Toasts</dt>
+          <dd id="toast-count-readout">0</dd>
+        </div>
+      </dl>
+      <ul class="log-list" id="overlay-log" aria-live="off"></ul>
+    </section>
+  </main>
+
+  <!-- Form Modal Dialog -->
+  <dialog class="modal-dialog" id="form-dialog" aria-labelledby="form-dialog-title">
+    <form method="dialog" class="dialog-form" id="create-item-form" novalidate>
+      <header class="dialog-header">
+        <h2 id="form-dialog-title">Create New Project Item</h2>
+        <button type="submit" value="cancel" class="btn-outline btn-xs" formnovalidate aria-label="Close modal">Close</button>
+      </header>
+      <div class="dialog-body">
+        <div class="field">
+          <label for="project-title-input">Item Name</label>
+          <input id="project-title-input" name="title" type="text" required minlength="2" maxlength="60" placeholder="e.g., Design Token Audit">
+          <p class="field-error" id="title-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="project-env-select">Environment</label>
+          <select id="project-env-select" name="env">
+            <option value="Production">Production</option>
+            <option value="Staging">Staging</option>
+            <option value="Sandbox">Sandbox</option>
+          </select>
+        </div>
+      </div>
+      <footer class="dialog-footer">
+        <button type="submit" value="cancel" class="btn-outline" formnovalidate>Cancel</button>
+        <button type="submit" value="confirm" class="btn-primary">Save Item</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Modal Dialog -->
+  <dialog class="modal-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <form method="dialog" class="dialog-form">
+      <header class="dialog-header">
+        <h2 id="confirm-dialog-title">Clear All Created Items?</h2>
+      </header>
+      <div class="dialog-body">
+        <p class="muted">This action empties the demo item list above. You can always add items again afterward.</p>
+      </div>
+      <footer class="dialog-footer">
+        <button type="submit" value="cancel" class="btn-outline">Keep Items</button>
+        <button type="submit" value="delete-confirmed" class="btn-danger">Yes, Clear List</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Non-Modal Floating Dialog -->
+  <dialog class="floating-dialog" id="nonmodal-dialog" aria-labelledby="nonmodal-title">
+    <div class="dialog-form">
+      <header class="dialog-header">
+        <h2 id="nonmodal-title">Non-Modal Inspector</h2>
+        <button type="button" class="btn-outline btn-xs" id="close-nonmodal-btn">Close</button>
+      </header>
+      <p class="muted">Opened via <code>dialog.show()</code>. You can continue interacting with controls behind this panel.</p>
+    </div>
+  </dialog>
+
+  <!-- Toast Viewport -->
+  <section class="toast-region" id="toast-region" aria-label="Notifications" aria-live="polite"></section>
+</body>
+</html>

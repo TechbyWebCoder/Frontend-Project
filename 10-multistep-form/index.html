@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Accessible 4-step onboarding form wizard featuring per-step validation, progress indicator, review summary, and localStorage autosave.">
+  <title>Stratum Onboarding — Multi-Step Form Wizard</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('wizard-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {
+        // Storage unavailable.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#wizard-form">Skip to form wizard</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div>
+        <h1>Stratum Workspace Setup</h1>
+        <p class="subtitle">Multi-step validation, live estimate, review step, and automatic draft recovery</p>
+      </div>
+      <div class="header-actions">
+        <span class="autosave-pill" id="autosave-status" role="status" aria-live="polite">Draft ready</span>
+        <button type="button" class="btn-outline btn-sm" id="clear-draft-btn">Clear Draft</button>
+        <button type="button" class="btn-outline btn-sm" id="theme-btn" aria-label="Cycle theme (current: system)">
+          <span id="theme-label">System</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container wizard-shell">
+    <section class="wizard-card" aria-labelledby="wizard-title">
+      <div class="progress-header">
+        <div class="row-between">
+          <h2 id="wizard-title">Step 1 of 4 — Account Owner</h2>
+          <span class="step-fraction" id="step-fraction">25% complete</span>
+        </div>
+        <progress id="wizard-progress" max="4" value="1">25%</progress>
+      </div>
+
+      <nav aria-label="Wizard steps">
+        <ol class="stepper" id="stepper">
+          <li><button type="button" class="step-pill is-active" data-step-nav="0" aria-current="step">1. Account</button></li>
+          <li><button type="button" class="step-pill" data-step-nav="1">2. Workspace</button></li>
+          <li><button type="button" class="step-pill" data-step-nav="2">3. Plan</button></li>
+          <li><button type="button" class="step-pill" data-step-nav="3">4. Review</button></li>
+        </ol>
+      </nav>
+
+      <form id="wizard-form" novalidate>
+        <!-- Step 1 -->
+        <fieldset class="wizard-step" data-step="0">
+          <legend class="visually-hidden">Step 1: Account Owner</legend>
+          <div class="field-row">
+            <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+            <input id="full-name" name="fullName" type="text" required minlength="2" autocomplete="name" aria-describedby="err-fullName">
+            <p class="field-err" id="err-fullName" role="alert"></p>
+          </div>
+
+          <div class="field-row">
+            <label for="work-email">Work Email <span aria-hidden="true">*</span></label>
+            <input id="work-email" name="workEmail" type="email" required autocomplete="email" aria-describedby="err-workEmail">
+            <p class="field-err" id="err-workEmail" role="alert"></p>
+          </div>
+
+          <div class="field-row">
+            <label for="owner-role">Primary Role <span aria-hidden="true">*</span></label>
+            <select id="owner-role" name="role" required aria-describedby="err-role">
+              <option value="">Choose your role...</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Design Systems">Design Systems</option>
+              <option value="Product Management">Product Management</option>
+              <option value="Founder / Executive">Founder / Executive</option>
+            </select>
+            <p class="field-err" id="err-role" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset class="wizard-step" data-step="1" hidden>
+          <legend class="visually-hidden">Step 2: Workspace Configuration</legend>
+          <div class="field-row">
+            <label for="org-name">Organization Name <span aria-hidden="true">*</span></label>
+            <input id="org-name" name="orgName" type="text" required minlength="2" aria-describedby="err-orgName">
+            <p class="field-err" id="err-orgName" role="alert"></p>
+          </div>
+
+          <div class="field-row">
+            <label for="workspace-slug">Workspace Subdomain <span aria-hidden="true">*</span></label>
+            <input id="workspace-slug" name="slug" type="text" required pattern="[a-z0-9-]{3,32}" placeholder="northstar-ops" aria-describedby="slug-hint err-slug">
+            <p class="field-hint" id="slug-hint">URL preview: <strong id="slug-preview">https://your-team.stratum.example</strong> (lowercase letters, numbers, hyphens)</p>
+            <p class="field-err" id="err-slug" role="alert"></p>
+          </div>
+
+          <div class="two-col">
+            <div class="field-row">
+              <label for="region">Data Region <span aria-hidden="true">*</span></label>
+              <select id="region" name="region" required aria-describedby="err-region">
+                <option value="us-east">US East (Virginia)</option>
+                <option value="eu-central">EU Central (Frankfurt)</option>
+                <option value="ap-south">AP South (Mumbai)</option>
+              </select>
+              <p class="field-err" id="err-region" role="alert"></p>
+            </div>
+
+            <div class="field-row">
+              <label for="team-size">Team Size <span aria-hidden="true">*</span></label>
+              <select id="team-size" name="teamSize" required aria-describedby="err-teamSize">
+                <option value="1-5">1–5 members</option>
+                <option value="6-25">6–25 members</option>
+                <option value="26-100">26–100 members</option>
+                <option value="100+">100+ members</option>
+              </select>
+              <p class="field-err" id="err-teamSize" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 3 -->
+        <fieldset class="wizard-step" data-step="2" hidden>
+          <legend class="visually-hidden">Step 3: Plan and Add-ons</legend>
+          <div class="plan-cards" role="radiogroup" aria-label="Subscription plan">
+            <label class="plan-option">
+              <input type="radio" name="plan" value="starter" checked>
+              <span class="plan-body">
+                <strong>Starter — $0/mo</strong>
+                <small>Up to 3 projects, community support</small>
+              </span>
+            </label>
+            <label class="plan-option">
+              <input type="radio" name="plan" value="pro">
+              <span class="plan-body">
+                <strong>Pro — $29/mo</strong>
+                <small>Unlimited projects, 90-day analytics</small>
+              </span>
+            </label>
+            <label class="plan-option">
+              <input type="radio" name="plan" value="scale">
+              <span class="plan-body">
+                <strong>Scale — $79/mo</strong>
+                <small>Priority SLA, dedicated edge nodes</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="addons-box">
+            <h3>Optional Add-Ons</h3>
+            <label class="check-row">
+              <input type="checkbox" name="addonAudit" value="15">
+              <span>Compliance Audit Logs (+$15/mo)</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" name="addonSso" value="25">
+              <span>SAML Single Sign-On (+$25/mo)</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" name="addonEdge" value="10">
+              <span>Dedicated Edge Cache (+$10/mo)</span>
+            </label>
+          </div>
+
+          <div class="estimate-bar">
+            <span>Estimated Monthly Total</span>
+            <strong id="estimate-total">$0 / month</strong>
+          </div>
+        </fieldset>
+
+        <!-- Step 4 -->
+        <fieldset class="wizard-step" data-step="3" hidden>
+          <legend class="visually-hidden">Step 4: Review and Submit</legend>
+          <div class="review-sections" id="review-sections"></div>
+
+          <label class="check-row terms-row">
+            <input type="checkbox" id="accept-terms" name="acceptTerms" required aria-describedby="err-terms">
+            <span>I confirm these workspace configuration details are accurate.</span>
+          </label>
+          <p class="field-err" id="err-terms" role="alert"></p>
+
+          <div class="sim-row">
+            <button type="button" class="btn-outline btn-sm" id="simulate-error-btn">Simulate Server Error: OFF</button>
+          </div>
+        </fieldset>
+
+        <div class="status-banner" id="submit-status" role="status" aria-live="polite" hidden></div>
+
+        <div class="wizard-nav" id="wizard-nav">
+          <button type="button" class="btn-outline" id="prev-step-btn" hidden>&larr; Back</button>
+          <button type="button" class="btn-primary" id="next-step-btn">Continue &rarr;</button>
+          <button type="submit" class="btn-primary" id="submit-btn" hidden>Create Workspace</button>
+        </div>
+      </form>
+
+      <section class="completion-panel" id="completion-panel" hidden aria-labelledby="complete-heading">
+        <span class="done-badge">Provisioned</span>
+        <h2 id="complete-heading">Workspace Ready!</h2>
+        <p class="muted" id="complete-summary"></p>
+        <button type="button" class="btn-primary" id="restart-wizard-btn">Start Another Setup</button>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

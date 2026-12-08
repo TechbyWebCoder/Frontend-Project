@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="PulseGrid SaaS landing page showcasing real-time Core Web Vitals telemetry, monthly/yearly pricing toggle, interactive workflow tabs, and searchable FAQ.">
+  <title>PulseGrid — Real-Time Web Vitals &amp; Edge Telemetry</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('pulsegrid-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {
+        // Storage unavailable.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="navbar" id="top">
+    <div class="container navbar-inner">
+      <a class="brand" href="#top">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.14"></rect>
+          <path d="M5 15h4l3-7 4 12 3-5h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>PulseGrid</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#workflow">Workflow</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-outline btn-sm" id="theme-cycle" aria-label="Cycle theme (current: system)">
+          Theme: <span id="theme-value">System</span>
+        </button>
+        <button type="button" class="btn-primary btn-sm desktop-cta" data-open-trial="Growth">Start Free Trial</button>
+        <button type="button" class="btn-outline btn-sm mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-dialog" aria-label="Open menu">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="mobile-dialog" id="mobile-nav-dialog" aria-label="Mobile menu">
+    <div class="mobile-dialog-top">
+      <strong>PulseGrid</strong>
+      <button type="button" class="btn-outline btn-sm" id="mobile-close-btn">Close</button>
+    </div>
+    <ul class="mobile-links" id="mobile-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#workflow">Workflow</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <button type="button" class="btn-primary full-width" data-open-trial="Growth">Start Free Trial</button>
+  </dialog>
+
+  <main id="main">
+    <section class="hero section" aria-labelledby="hero-heading">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <span class="badge">2027 Edge Observability · Zero SDK Bloat</span>
+          <h1 id="hero-heading">Catch slow interactions before your customers feel them.</h1>
+          <p class="lead">
+            PulseGrid monitors real-user LCP, INP, and layout shifts across global edge nodes with a 1.4 KB beacon and actionable root-cause traces.
+          </p>
+          <div class="hero-buttons">
+            <button type="button" class="btn-primary" data-open-trial="Growth">Start 14-Day Free Trial</button>
+            <a class="btn-outline" href="#pricing">Compare Plans</a>
+          </div>
+          <p class="hero-note">No credit card required · Free forever up to 100k events/mo</p>
+        </div>
+
+        <aside class="telemetry-card" aria-label="Interactive Web Vitals preview">
+          <div class="telemetry-header">
+            <div>
+              <p class="eyebrow">Live Edge Snapshot</p>
+              <strong id="metric-title">Interaction to Next Paint (p75)</strong>
+            </div>
+            <span class="pill-good" id="metric-badge">Healthy</span>
+          </div>
+
+          <div class="metric-tabs" role="tablist" aria-label="Select Web Vital metric">
+            <button type="button" role="tab" class="metric-tab is-active" data-metric="inp" aria-selected="true">INP · 38ms</button>
+            <button type="button" role="tab" class="metric-tab" data-metric="lcp" aria-selected="false">LCP · 0.9s</button>
+            <button type="button" role="tab" class="metric-tab" data-metric="cls" aria-selected="false">CLS · 0.002</button>
+          </div>
+
+          <div class="chart-box">
+            <svg id="vitals-svg" viewBox="0 0 360 130" role="img" aria-label="Web Vital 7-day trend chart">
+              <path id="vitals-area" d="" fill="currentColor" fill-opacity="0.14"></path>
+              <path id="vitals-line" d="" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+
+          <p class="telemetry-caption" id="metric-summary">
+            96% of sessions respond under 50ms after enabling async chunk splitting on checkout routes.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Trusted engineering teams">
+      <div class="container trust-inner">
+        <p>Trusted by 2,400+ product teams shipping fast web experiences</p>
+        <ul class="logo-row">
+          <li>Northstar</li>
+          <li>CanopyCloud</li>
+          <li>VektorPay</li>
+          <li>HarborOps</li>
+          <li>LoomaData</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">Platform Capabilities</p>
+          <h2 id="features-heading">Everything required to keep web performance above 95.</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-chip" aria-hidden="true">01</div>
+            <h3>1.4 KB Zero-Impact Beacon</h3>
+            <p>Uses <code>PerformanceObserver</code> and <code>sendBeacon</code> without blocking hydration or inflating main-thread tasks.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-chip" aria-hidden="true">02</div>
+            <h3>Long Animation Frame Attribution</h3>
+            <p>Pinpoints the exact script, selector, or third-party tag responsible for every slow click or keystroke.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-chip" aria-hidden="true">03</div>
+            <h3>Release Regression Guards</h3>
+            <p>Compare p75 metrics automatically across deploy SHAs and halt rollouts if INP regresses by 15ms.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-chip" aria-hidden="true">04</div>
+            <h3>Privacy-First by Default</h3>
+            <p>Zero cookies, automatic URL parameter scrubbing, and regional edge aggregation built into ingestion.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-chip" aria-hidden="true">05</div>
+            <h3>Container &amp; Viewport Breakdown</h3>
+            <p>Segment vitals across 320px mobile devices, tablet breakpoints, and wide desktop screens instantly.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-chip" aria-hidden="true">06</div>
+            <h3>Slack &amp; Webhook Alerts</h3>
+            <p>Route smart anomaly digests with baseline context straight to engineering channels without alert fatigue.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-alt" id="workflow" aria-labelledby="workflow-heading">
+      <div class="container workflow-grid">
+        <div>
+          <p class="eyebrow">3-Minute Integration</p>
+          <h2 id="workflow-heading">Drop in one script, get route-level attribution immediately.</h2>
+          <div class="workflow-steps" role="tablist" aria-label="Integration steps">
+            <button type="button" role="tab" class="step-btn is-active" data-step="capture" aria-selected="true">1. Capture Vitals</button>
+            <button type="button" role="tab" class="step-btn" data-step="diagnose" aria-selected="false">2. Diagnose Bottlenecks</button>
+            <button type="button" role="tab" class="step-btn" data-step="alert" aria-selected="false">3. Guard Releases</button>
+          </div>
+          <p class="workflow-desc" id="workflow-desc">
+            Initialize PulseGrid with one tiny ES module import. No global namespace pollution or build plugins needed.
+          </p>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-top">
+            <span class="code-filename" id="code-filename">vitals-init.js</span>
+            <button type="button" class="btn-outline btn-sm" id="copy-code-btn">Copy Snippet</button>
+          </div>
+          <pre><code id="workflow-code"></code></pre>
+          <p class="copy-status" id="copy-code-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="pricing-header">
+          <div>
+            <p class="eyebrow">Simple Pricing</p>
+            <h2 id="pricing-heading">Predictable tiers that scale with your traffic.</h2>
+          </div>
+
+          <div class="billing-toggle" role="group" aria-label="Billing interval">
+            <span class="billing-label" id="label-monthly">Monthly</span>
+            <button
+              type="button"
+              role="switch"
+              id="billing-switch"
+              class="switch-btn"
+              aria-checked="false"
+              aria-labelledby="label-monthly label-yearly"
+            >
+              <span class="switch-thumb"></span>
+            </button>
+            <span class="billing-label" id="label-yearly">
+              Yearly <em class="save-badge">Save 20%</em>
+            </span>
+          </div>
+        </div>
+
+        <p class="billing-announcement" id="billing-announcement" aria-live="polite">
+          Showing monthly billing rates.
+        </p>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Starter</h3>
+            <p class="price-tagline">For personal apps, docs, and early-stage launches.</p>
+            <p class="price-amount">
+              <strong data-price-monthly="0" data-price-yearly="0">$0</strong>
+              <span>/ month</span>
+            </p>
+            <ul class="price-features">
+              <li>100,000 Web Vitals events / mo</li>
+              <li>7-day retention &amp; route filtering</li>
+              <li>2 team seats</li>
+              <li>Community support</li>
+            </ul>
+            <button type="button" class="btn-outline full-width" data-open-trial="Starter">Get Started Free</button>
+          </article>
+
+          <article class="price-card is-featured">
+            <div class="featured-tag">Most Popular</div>
+            <h3>Growth</h3>
+            <p class="price-tagline">For scaling SaaS teams tracking INP and deploys.</p>
+            <p class="price-amount">
+              <strong data-price-monthly="49" data-price-yearly="39">$49</strong>
+              <span>/ month</span>
+            </p>
+            <ul class="price-features">
+              <li>5,000,000 Web Vitals events / mo</li>
+              <li>90-day retention &amp; LoAF traces</li>
+              <li>Release deploy comparison</li>
+              <li>Slack, PagerDuty &amp; Webhook alerts</li>
+            </ul>
+            <button type="button" class="btn-primary full-width" data-open-trial="Growth">Start 14-Day Trial</button>
+          </article>
+
+          <article class="price-card">
+            <h3>Enterprise</h3>
+            <p class="price-tagline">For high-traffic storefronts and regulated orgs.</p>
+            <p class="price-amount">
+              <strong data-price-monthly="199" data-price-yearly="159">$199</strong>
+              <span>/ month</span>
+            </p>
+            <ul class="price-features">
+              <li>50M+ events with custom sampling</li>
+              <li>365-day retention &amp; EU/US data pinning</li>
+              <li>SAML SSO &amp; role-based access</li>
+              <li>Dedicated performance architect</li>
+            </ul>
+            <button type="button" class="btn-outline full-width" data-open-trial="Enterprise">Request Demo</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-alt" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-wrap">
+        <div class="faq-top">
+          <div>
+            <p class="eyebrow">Questions &amp; Answers</p>
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-search">
+            <label class="visually-hidden" for="faq-filter">Filter FAQ</label>
+            <input id="faq-filter" type="search" placeholder="Filter questions..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+
+        <div class="empty-state" id="faq-empty" hidden>
+          <p>No FAQ entries matched your search query.</p>
+          <button type="button" class="btn-outline btn-sm" id="faq-reset">Show All Questions</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>PulseGrid</strong>
+        <p class="footer-copy">Built with zero frameworks, native HTML dialogs, and CSS container queries.</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form" novalidate>
+        <label for="newsletter-email">Monthly web performance dispatch</label>
+        <div class="newsletter-row">
+          <input id="newsletter-email" type="email" required placeholder="you@company.com" autocomplete="email">
+          <button type="submit" class="btn-primary btn-sm" id="newsletter-btn">Subscribe</button>
+        </div>
+        <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </footer>
+
+  <dialog class="trial-dialog" id="trial-dialog" aria-labelledby="trial-dialog-title">
+    <form class="dialog-inner" id="trial-form" novalidate>
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow">Workspace Setup</p>
+          <h2 id="trial-dialog-title">Start your PulseGrid trial</h2>
+        </div>
+        <button type="button" class="btn-outline btn-sm" id="trial-close">Close</button>
+      </div>
+
+      <p class="trial-summary" id="trial-summary"></p>
+
+      <div class="field-group">
+        <label for="trial-name">Your Name</label>
+        <input id="trial-name" type="text" required minlength="2" autocomplete="name">
+      </div>
+      <div class="field-group">
+        <label for="trial-email">Work Email</label>
+        <input id="trial-email" type="email" required autocomplete="email">
+      </div>
+      <div class="field-group">
+        <label for="trial-domain">Primary Domain</label>
+        <input id="trial-domain" type="url" required placeholder="https://app.example.com">
+      </div>
+
+      <p class="trial-feedback" id="trial-feedback" role="status" aria-live="polite"></p>
+
+      <div class="dialog-actions">
+        <button type="submit" class="btn-primary" id="trial-submit">Create Workspace</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

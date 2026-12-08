@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="system" data-palette="ocean" data-contrast="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Dark, light, and system theme switcher using native CSS light-dark(), anti-FOUC head initialization, live WCAG contrast audit, and cross-tab sync.">
+  <title>Adaptive Theme Workbench — light-dark() &amp; Zero-FOUC Switcher</title>
+  <script>
+    /* Blocking anti-FOUC bootstrap runs before CSS first paint */
+    (() => {
+      try {
+        const raw = localStorage.getItem('theme-workbench-prefs');
+        if (!raw) return;
+        const prefs = JSON.parse(raw);
+        const root = document.documentElement;
+        if (prefs.theme === 'light' || prefs.theme === 'dark' || prefs.theme === 'system') {
+          root.dataset.theme = prefs.theme;
+          root.style.colorScheme = prefs.theme === 'system' ? 'light dark' : prefs.theme;
+        }
+        if (prefs.palette) root.dataset.palette = prefs.palette;
+        if (prefs.contrast) root.dataset.contrast = prefs.contrast;
+      } catch {
+        // Ignore storage errors in restricted environments.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workbench-main">Skip to theme workbench</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="brand">
+        <span class="brand-swatch" aria-hidden="true"></span>
+        <div>
+          <h1>Adaptive Theme Workbench</h1>
+          <p class="header-sub">Native CSS <code>light-dark()</code> + zero-flash persistence</p>
+        </div>
+      </div>
+
+      <div class="theme-control-wrap">
+        <div class="theme-radiogroup" role="radiogroup" aria-label="Color theme mode" id="theme-radiogroup">
+          <button type="button" role="radio" class="mode-btn" data-mode="system" aria-checked="true">
+            <span aria-hidden="true">◐</span> System
+          </button>
+          <button type="button" role="radio" class="mode-btn" data-mode="light" aria-checked="false">
+            <span aria-hidden="true">☀</span> Light
+          </button>
+          <button type="button" role="radio" class="mode-btn" data-mode="dark" aria-checked="false">
+            <span aria-hidden="true">☾</span> Dark
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="workbench-main" class="container main-grid">
+    <section class="panel controls-panel" aria-labelledby="controls-title">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Live Configuration</p>
+          <h2 id="controls-title">Appearance &amp; Accessibility</h2>
+        </div>
+        <button type="button" class="btn-outline" id="reset-prefs-btn">Reset Defaults</button>
+      </div>
+
+      <div class="status-grid">
+        <div class="stat-box">
+          <span class="stat-label">Selected Preference</span>
+          <strong id="status-mode">system</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">OS Color Scheme</span>
+          <strong id="status-os">Detecting...</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Resolved Surface</span>
+          <strong id="status-resolved">light</strong>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <span class="option-label">Accent Palette</span>
+        <div class="palette-row" role="group" aria-label="Accent color palette">
+          <button type="button" class="palette-btn is-active" data-palette="ocean">Ocean Blue</button>
+          <button type="button" class="palette-btn" data-palette="forest">Forest Green</button>
+          <button type="button" class="palette-btn" data-palette="violet">Violet</button>
+          <button type="button" class="palette-btn" data-palette="terracotta">Terracotta</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <span class="option-label">Accessibility Overrides</span>
+        <label class="switch-row">
+          <span>Boost Contrast (AAA borders &amp; muted ink)</span>
+          <input type="checkbox" id="contrast-toggle">
+        </label>
+        <p class="helper-note" id="sync-note" role="status" aria-live="polite">
+          Changes persist in <code>localStorage</code> and sync instantaneously across open browser tabs.
+        </p>
+      </div>
+
+      <div class="snippet-box">
+        <div class="snippet-head">
+          <h3>Anti-FOUC Head Script</h3>
+          <button type="button" class="btn-outline btn-sm" id="copy-fouc-btn">Copy Snippet</button>
+        </div>
+        <pre><code id="fouc-code"></code></pre>
+        <p class="copy-msg" id="copy-fouc-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="panel audit-panel" aria-labelledby="audit-title">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Computed Telemetry</p>
+          <h2 id="audit-title">Live WCAG Contrast &amp; Token Inspector</h2>
+        </div>
+      </div>
+
+      <div class="contrast-cards" id="contrast-cards"></div>
+
+      <div class="token-table-wrap">
+        <h3>Resolved CSS Custom Properties</h3>
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col">Computed RGB</th>
+              <th scope="col">Swatch</th>
+            </tr>
+          </thead>
+          <tbody id="token-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel specimen-panel" aria-labelledby="specimen-title">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Component Specimens</p>
+          <h2 id="specimen-title">UI Preview in Resolved Theme</h2>
+        </div>
+      </div>
+
+      <div class="specimen-grid">
+        <article class="specimen-card">
+          <h3>Interactive Controls</h3>
+          <p class="muted-copy">Verify button hierarchy, focus outlines, and native form field contrast.</p>
+          <div class="btn-row">
+            <button type="button" class="btn-primary">Primary Action</button>
+            <button type="button" class="btn-outline">Secondary</button>
+          </div>
+          <label class="field-label" for="demo-input">Workspace Slug</label>
+          <input id="demo-input" type="text" value="design-tokens-2027">
+        </article>
+
+        <article class="specimen-card">
+          <h3>Semantic Alerts</h3>
+          <div class="alert alert-info">System preference automatically follows OS sunrise/sunset schedules.</div>
+          <div class="alert alert-success">All measured foreground/surface pairs pass WCAG AA contrast.</div>
+          <div class="alert alert-warn">Remember to set <code>color-scheme: light dark</code> on <code>:root</code>.</div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Responsive portfolio website for a front-end and design systems engineer built with modern vanilla HTML, CSS, and JavaScript.">
+  <title>Aarav Sen — Front-End &amp; Design Systems Engineer</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {
+        // Storage unavailable; keep default system theme.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Aarav Sen Home">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.12"></rect>
+          <path d="M9 23L16 8L23 23M12 18H20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+        </svg>
+        <span class="brand-name">Aarav Sen</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list" id="primary-nav-list">
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#work">Work</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cycle color theme (current: system)" title="Cycle theme: system, light, dark">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="theme-label" id="theme-label">System</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <div class="drawer-header">
+      <span class="brand-name">Navigation</span>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile primary navigation">
+      <ul class="drawer-links" id="drawer-links">
+        <li><a class="drawer-link" href="#about">About</a></li>
+        <li><a class="drawer-link" href="#work">Work</a></li>
+        <li><a class="drawer-link" href="#skills">Skills</a></li>
+        <li><a class="drawer-link" href="#experience">Experience</a></li>
+        <li><a class="drawer-link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
+  <main id="main-content">
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for Q2 design systems &amp; web platform consulting
+          </p>
+          <h1 id="hero-title">Crafting resilient interfaces with web standards.</h1>
+          <p class="hero-lead">
+            I am a front-end engineer specializing in accessible design systems, zero-bloat CSS architectures, and sub-second interactive web applications.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#work">Explore Selected Work</a>
+            <a class="btn btn-secondary" href="#contact">Start a Conversation</a>
+          </div>
+          <dl class="hero-metrics" aria-label="Career highlights">
+            <div class="metric">
+              <dt>Years Shipping UI</dt>
+              <dd>8+</dd>
+            </div>
+            <div class="metric">
+              <dt>Design Tokens Built</dt>
+              <dd>420+</dd>
+            </div>
+            <div class="metric">
+              <dt>Avg. Lighthouse</dt>
+              <dd>99/100</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-card" aria-label="Featured engineering focus">
+          <svg class="hero-illustration" viewBox="0 0 360 240" role="img" aria-label="Abstract layered interface architecture diagram">
+            <defs>
+              <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"></stop>
+                <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.22"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="12" y="14" width="336" height="212" rx="18" fill="url(#cardGrad)" stroke="currentColor" stroke-opacity="0.18"></rect>
+            <rect x="32" y="36" width="140" height="16" rx="8" fill="currentColor" fill-opacity="0.2"></rect>
+            <rect x="32" y="68" width="296" height="58" rx="12" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-opacity="0.15"></rect>
+            <circle cx="62" cy="97" r="14" fill="#3b82f6" fill-opacity="0.65"></circle>
+            <rect x="90" y="86" width="124" height="10" rx="5" fill="currentColor" fill-opacity="0.32"></rect>
+            <rect x="90" y="103" width="84" height="8" rx="4" fill="currentColor" fill-opacity="0.18"></rect>
+            <rect x="32" y="142" width="90" height="62" rx="12" fill="currentColor" fill-opacity="0.1"></rect>
+            <rect x="135" y="142" width="90" height="62" rx="12" fill="currentColor" fill-opacity="0.1"></rect>
+            <rect x="238" y="142" width="90" height="62" rx="12" fill="#14b8a6" fill-opacity="0.24"></rect>
+          </svg>
+          <div class="hero-card-caption">
+            <h2>Standards-First Architecture</h2>
+            <p>Native CSS container queries, semantic HTML, and progressive enhancement across every product.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section surface-alt" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">About Me</p>
+          <h2 id="about-title">Bridging visual craft and platform engineering.</h2>
+        </div>
+        <div class="about-body">
+          <p>
+            Over the past eight years I have partnered with product teams across developer tools, fintech, and climate analytics to replace brittle UI stacks with durable, well-tested component systems.
+          </p>
+          <p>
+            My approach prioritizes web fundamentals first: keyboard ergonomics, clean semantic markup, native browser APIs, and measurable Core Web Vitals before reaching for abstractions.
+          </p>
+          <div class="about-actions">
+            <button type="button" class="btn btn-secondary" id="copy-email-btn">Copy aarav.sen@example.dev</button>
+            <span class="inline-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Selected Work</p>
+            <h2 id="work-title">Projects &amp; Case Studies</h2>
+          </div>
+
+          <div class="work-controls">
+            <div class="search-field">
+              <label class="visually-hidden" for="project-search">Search projects</label>
+              <input id="project-search" type="search" placeholder="Search by title or tech..." autocomplete="off">
+            </div>
+            <div class="filter-group" role="group" aria-label="Filter projects by category">
+              <button type="button" class="filter-btn is-active" data-category="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-category="web-apps" aria-pressed="false">Web Apps</button>
+              <button type="button" class="filter-btn" data-category="design-systems" aria-pressed="false">Design Systems</button>
+              <button type="button" class="filter-btn" data-category="performance" aria-pressed="false">Performance</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="results-summary" id="results-summary" aria-live="polite">Showing 6 of 6 projects</p>
+
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <div class="empty-state" id="projects-empty" hidden>
+          <h3>No matching projects</h3>
+          <p>Try clearing your search term or switching back to all categories.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <p class="eyebrow">Capabilities</p>
+        <h2 id="skills-title">Core Engineering Stack</h2>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Modern CSS Architecture</h3>
+            <p>Design tokens with <code>light-dark()</code>, <code>@layer</code>, container queries, Grid, and fluid typography.</p>
+            <div class="skill-meter" role="img" aria-label="Proficiency 98 percent">
+              <span style="--level: 98%"></span>
+            </div>
+          </article>
+          <article class="skill-card">
+            <h3>Vanilla JavaScript &amp; Web APIs</h3>
+            <p>ES modules, IntersectionObserver, View Transitions, Web Components, and resilient state flows.</p>
+            <div class="skill-meter" role="img" aria-label="Proficiency 95 percent">
+              <span style="--level: 95%"></span>
+            </div>
+          </article>
+          <article class="skill-card">
+            <h3>Accessibility &amp; WCAG AA/AAA</h3>
+            <p>Semantic landmarks, native dialogs, keyboard focus choreography, and screen reader testing.</p>
+            <div class="skill-meter" role="img" aria-label="Proficiency 96 percent">
+              <span style="--level: 96%"></span>
+            </div>
+          </article>
+          <article class="skill-card">
+            <h3>Web Performance</h3>
+            <p>Zero-CLS rendering, INP optimization, critical asset budgeting, and browser profiling.</p>
+            <div class="skill-meter" role="img" aria-label="Proficiency 94 percent">
+              <span style="--level: 94%"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <p class="eyebrow">Career Path</p>
+        <h2 id="experience-title">Recent Experience</h2>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-period">2024 — Present</span>
+              <h3>Staff Front-End Engineer · Northstar Telemetry</h3>
+            </div>
+            <details open>
+              <summary>View key outcomes</summary>
+              <p>Led the migration of 38 dashboard views to container-query CSS layouts and reduced bundle JavaScript by 62%, boosting INP from 180ms to 42ms.</p>
+            </details>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-period">2021 — 2024</span>
+              <h3>Senior UI Systems Engineer · Canopy Cloud</h3>
+            </div>
+            <details>
+              <summary>View key outcomes</summary>
+              <p>Architected a framework-agnostic design token pipeline and native Web Components library adopted by 14 product squads with 100% WCAG AA pass rates.</p>
+            </details>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-period">2018 — 2021</span>
+              <h3>Front-End Engineer · Harbor Studio</h3>
+            </div>
+            <details>
+              <summary>View key outcomes</summary>
+              <p>Built accessible editorial experiences, interactive data stories, and offline-capable web apps for journalism and civic data partners.</p>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section surface-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">Get in Touch</p>
+          <h2 id="contact-title">Have a product or design system challenge?</h2>
+          <p>
+            Send a note with your timeline and goals. Every form field validates cleanly on blur and submit with full keyboard and screen-reader feedback.
+          </p>
+          <ul class="contact-highlights">
+            <li>Response time: within 1 business day</li>
+            <li>Based in Bengaluru · Remote-friendly worldwide</li>
+            <li>Direct email: <code>aarav.sen@example.dev</code></li>
+          </ul>
+        </div>
+
+        <div class="contact-panel">
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <label for="contact-name">Full Name <span aria-hidden="true">*</span></label>
+              <input id="contact-name" name="name" type="text" required minlength="2" autocomplete="name" aria-describedby="name-error">
+              <p class="field-error" id="name-error" role="alert"></p>
+            </div>
+
+            <div class="form-row">
+              <label for="contact-email">Work Email <span aria-hidden="true">*</span></label>
+              <input id="contact-email" name="email" type="email" required autocomplete="email" aria-describedby="email-error">
+              <p class="field-error" id="email-error" role="alert"></p>
+            </div>
+
+            <div class="form-row">
+              <label for="contact-topic">Project Scope <span aria-hidden="true">*</span></label>
+              <select id="contact-topic" name="topic" required aria-describedby="topic-error">
+                <option value="">Select a scope...</option>
+                <option value="design-system">Design System Architecture</option>
+                <option value="performance">Web Performance Audit</option>
+                <option value="product-ui">Product Front-End Build</option>
+                <option value="advisory">Technical Advisory</option>
+              </select>
+              <p class="field-error" id="topic-error" role="alert"></p>
+            </div>
+
+            <div class="form-row">
+              <div class="label-row">
+                <label for="contact-message">Project Details <span aria-hidden="true">*</span></label>
+                <span class="char-count" id="message-count">0 / 500</span>
+              </div>
+              <textarea id="contact-message" name="message" rows="4" required minlength="20" maxlength="500" aria-describedby="message-error"></textarea>
+              <p class="field-error" id="message-error" role="alert"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Send Message</button>
+              <button type="button" class="btn btn-ghost" id="simulate-error-btn" title="Test error handling state">Simulate Delivery Error</button>
+            </div>
+
+            <div class="form-banner" id="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2027</span> Aarav Sen. Built with semantic HTML, modern CSS, and ES modules.</p>
+      <a class="footer-top" href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <dialog class="case-dialog" id="case-dialog" aria-labelledby="dialog-title">
+    <article class="dialog-card">
+      <header class="dialog-header">
+        <div>
+          <p class="eyebrow" id="dialog-category"></p>
+          <h2 id="dialog-title"></h2>
+        </div>
+        <button type="button" class="icon-btn" id="dialog-close" aria-label="Close case study">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="dialog-body">
+        <p class="dialog-summary" id="dialog-summary"></p>
+        <div class="dialog-columns">
+          <div>
+            <h3>Architecture</h3>
+            <p id="dialog-architecture"></p>
+          </div>
+          <div>
+            <h3>Measured Impact</h3>
+            <p id="dialog-impact"></p>
+          </div>
+        </div>
+        <div>
+          <h3>Technologies</h3>
+          <ul class="tag-list" id="dialog-tags"></ul>
+        </div>
+      </div>
+    </article>
+  </dialog>
+</body>
+</html>

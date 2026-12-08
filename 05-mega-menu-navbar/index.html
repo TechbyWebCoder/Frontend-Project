@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Keyboard-accessible animated mega menu navigation bar with hover intent, Escape focus return, quick destination search, and mobile drawer.">
+  <title>Nexus Platform — Accessible Mega Menu Navbar</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('nexus-nav-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {
+        // Storage unavailable.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#overview" data-dest="Overview">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.15"></rect>
+          <path d="M7 20V8l14 12V8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>Nexus</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation" id="desktop-nav">
+        <ul class="top-menu" id="top-menu">
+          <li class="menu-item">
+            <button type="button" class="nav-trigger" id="trigger-products" aria-expanded="false" aria-controls="panel-products" data-panel="products">
+              Products <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+          </li>
+          <li class="menu-item">
+            <button type="button" class="nav-trigger" id="trigger-solutions" aria-expanded="false" aria-controls="panel-solutions" data-panel="solutions">
+              Solutions <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+          </li>
+          <li class="menu-item">
+            <button type="button" class="nav-trigger" id="trigger-resources" aria-expanded="false" aria-controls="panel-resources" data-panel="resources">
+              Resources <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+          </li>
+          <li class="menu-item">
+            <a class="nav-direct" href="#pricing" data-dest="Enterprise Pricing">Pricing</a>
+          </li>
+        </ul>
+
+        <!-- Mega Menu Panel Backdrop Container -->
+        <div class="mega-panel-shell" id="mega-panel-shell" hidden>
+          <section class="mega-panel" id="panel-products" aria-labelledby="trigger-products" hidden>
+            <div class="mega-columns">
+              <div class="mega-col">
+                <h2 class="col-title">Core Infrastructure</h2>
+                <ul class="mega-links">
+                  <li>
+                    <a class="mega-link" href="#edge-compute" data-dest="Edge Compute">
+                      <span class="link-badge" aria-hidden="true">⚡</span>
+                      <span>
+                        <strong>Edge Compute <em class="tag">New</em></strong>
+                        <small>Run low-latency functions in 90+ global regions.</small>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="mega-link" href="#kv-store" data-dest="Distributed KV Store">
+                      <span class="link-badge" aria-hidden="true">◈</span>
+                      <span>
+                        <strong>Distributed KV Store</strong>
+                        <small>Sub-10ms replicated key-value state at the edge.</small>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="mega-link" href="#queues" data-dest="Event Queues">
+                      <span class="link-badge" aria-hidden="true">⇄</span>
+                      <span>
+                        <strong>Event Queues</strong>
+                        <small>Guaranteed-delivery pipelines with dead-letter replay.</small>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <h2 class="col-title">Developer Experience</h2>
+                <ul class="mega-links">
+                  <li>
+                    <a class="mega-link" href="#preview-envs" data-dest="Preview Branches">
+                      <span class="link-badge" aria-hidden="true">⎇</span>
+                      <span>
+                        <strong>Preview Branches</strong>
+                        <small>Ephemeral URLs for every pull request automatically.</small>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="mega-link" href="#observability" data-dest="Trace Inspector">
+                      <span class="link-badge" aria-hidden="true">◎</span>
+                      <span>
+                        <strong>Trace Inspector <em class="tag">Beta</em></strong>
+                        <small>OpenTelemetry span waterfall and cold-start metrics.</small>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <aside class="mega-spotlight">
+                <span class="spotlight-kicker">Featured Release</span>
+                <h3>Nexus Runtime 4.0</h3>
+                <p>Zero cold-start isolates with native Web Streams and instant rollback protection.</p>
+                <a class="spotlight-cta" href="#runtime-4" data-dest="Nexus Runtime 4.0 Release Notes">Read release notes &rarr;</a>
+              </aside>
+            </div>
+          </section>
+
+          <section class="mega-panel" id="panel-solutions" aria-labelledby="trigger-solutions" hidden>
+            <div class="mega-columns">
+              <div class="mega-col">
+                <h2 class="col-title">By Team &amp; Workload</h2>
+                <ul class="mega-links">
+                  <li>
+                    <a class="mega-link" href="#saas-apps" data-dest="Multi-Tenant SaaS">
+                      <span class="link-badge" aria-hidden="true">▣</span>
+                      <span>
+                        <strong>Multi-Tenant SaaS</strong>
+                        <small>Per-tenant custom domains and isolated compute.</small>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="mega-link" href="#ai-gateways" data-dest="AI Model Gateways">
+                      <span class="link-badge" aria-hidden="true">✦</span>
+                      <span>
+                        <strong>AI Model Gateways <em class="tag">New</em></strong>
+                        <small>Semantic caching, token rate limits, and streaming failover.</small>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <h2 class="col-title">Compliance &amp; Scale</h2>
+                <ul class="mega-links">
+                  <li>
+                    <a class="mega-link" href="#finserv" data-dest="Financial Services">
+                      <span class="link-badge" aria-hidden="true">🛡</span>
+                      <span>
+                        <strong>Financial Services</strong>
+                        <small>SOC 2 Type II, regional data residency, and audit trails.</small>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="mega-link" href="#commerce" data-dest="Global Storefronts">
+                      <span class="link-badge" aria-hidden="true">🛒</span>
+                      <span>
+                        <strong>Global Storefronts</strong>
+                        <small>Edge-cached catalog fragments with dynamic cart personalization.</small>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <aside class="mega-spotlight">
+                <span class="spotlight-kicker">Architecture Blueprint</span>
+                <h3>Global Active-Active Guide</h3>
+                <p>Design zero-downtime regional failover across EU, US, and APAC clusters.</p>
+                <a class="spotlight-cta" href="#active-active" data-dest="Global Active-Active Blueprint">Explore blueprint &rarr;</a>
+              </aside>
+            </div>
+          </section>
+
+          <section class="mega-panel" id="panel-resources" aria-labelledby="trigger-resources" hidden>
+            <div class="mega-columns">
+              <div class="mega-col">
+                <h2 class="col-title">Learn &amp; Build</h2>
+                <ul class="mega-links">
+                  <li>
+                    <a class="mega-link" href="#docs" data-dest="Platform Documentation">
+                      <span class="link-badge" aria-hidden="true">📘</span>
+                      <span>
+                        <strong>Documentation</strong>
+                        <small>Guides, CLI references, and edge API specs.</small>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="mega-link" href="#templates" data-dest="Starter Templates">
+                      <span class="link-badge" aria-hidden="true">◫</span>
+                      <span>
+                        <strong>Starter Templates</strong>
+                        <small>Zero-config repositories ready to deploy in 30 seconds.</small>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <h2 class="col-title">Community &amp; Trust</h2>
+                <ul class="mega-links">
+                  <li>
+                    <a class="mega-link" href="#changelog" data-dest="Product Changelog">
+                      <span class="link-badge" aria-hidden="true">✦</span>
+                      <span>
+                        <strong>Changelog</strong>
+                        <small>Weekly platform improvements and SDK updates.</small>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="mega-link" href="#status" data-dest="Network Status">
+                      <span class="link-badge" aria-hidden="true">●</span>
+                      <span>
+                        <strong>System Status</strong>
+                        <small>99.99% uptime SLA across all edge POPs.</small>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <aside class="mega-spotlight">
+                <span class="spotlight-kicker">Upcoming Webinar</span>
+                <h3>Mastering Edge Caching</h3>
+                <p>Live engineering walkthrough covering stale-while-revalidate and cache tags.</p>
+                <a class="spotlight-cta" href="#webinar" data-dest="Mastering Edge Caching Webinar">Reserve seat &rarr;</a>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </nav>
+
+      <div class="nav-utils">
+        <div class="quick-search-wrap">
+          <label class="visually-hidden" for="nav-search">Search navigation links</label>
+          <input id="nav-search" type="search" placeholder="Jump to page..." autocomplete="off" aria-controls="search-results" aria-expanded="false">
+          <div class="search-dropdown" id="search-results" hidden></div>
+        </div>
+
+        <button type="button" class="btn-outline" id="theme-btn" aria-label="Cycle theme (current: system)">
+          <span id="theme-label">System</span>
+        </button>
+
+        <button type="button" class="mobile-toggle" id="mobile-open-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation drawer">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <div class="drawer-top">
+      <strong>Nexus Navigation</strong>
+      <button type="button" class="btn-outline" id="mobile-close-btn" aria-label="Close navigation drawer">Close</button>
+    </div>
+
+    <div class="drawer-body" id="mobile-drawer-body">
+      <details class="drawer-group" open>
+        <summary>Products</summary>
+        <ul>
+          <li><a href="#edge-compute" data-dest="Edge Compute">Edge Compute</a></li>
+          <li><a href="#kv-store" data-dest="Distributed KV Store">Distributed KV Store</a></li>
+          <li><a href="#queues" data-dest="Event Queues">Event Queues</a></li>
+          <li><a href="#preview-envs" data-dest="Preview Branches">Preview Branches</a></li>
+          <li><a href="#observability" data-dest="Trace Inspector">Trace Inspector</a></li>
+        </ul>
+      </details>
+
+      <details class="drawer-group">
+        <summary>Solutions</summary>
+        <ul>
+          <li><a href="#saas-apps" data-dest="Multi-Tenant SaaS">Multi-Tenant SaaS</a></li>
+          <li><a href="#ai-gateways" data-dest="AI Model Gateways">AI Model Gateways</a></li>
+          <li><a href="#finserv" data-dest="Financial Services">Financial Services</a></li>
+          <li><a href="#commerce" data-dest="Global Storefronts">Global Storefronts</a></li>
+        </ul>
+      </details>
+
+      <details class="drawer-group">
+        <summary>Resources</summary>
+        <ul>
+          <li><a href="#docs" data-dest="Platform Documentation">Documentation</a></li>
+          <li><a href="#templates" data-dest="Starter Templates">Starter Templates</a></li>
+          <li><a href="#changelog" data-dest="Product Changelog">Changelog</a></li>
+          <li><a href="#status" data-dest="Network Status">System Status</a></li>
+        </ul>
+      </details>
+
+      <a class="drawer-direct" href="#pricing" data-dest="Enterprise Pricing">Pricing</a>
+    </div>
+  </dialog>
+
+  <main id="main-content" class="container main-content">
+    <section class="hero-panel" aria-labelledby="active-dest-title">
+      <p class="breadcrumb" id="breadcrumb">Nexus / Overview</p>
+      <h1 id="active-dest-title">Overview — Keyboard-Accessible Mega Menu System</h1>
+      <p class="hero-copy" id="active-dest-desc">
+        Explore the navigation bar with mouse hover, touch, or keyboard alone. Try pressing Tab to reach a top-level trigger, then use ArrowLeft/ArrowRight, Enter/ArrowDown, and Escape.
+      </p>
+
+      <div class="shortcut-strip" aria-label="Keyboard shortcuts">
+        <span><kbd>Tab</kbd> Focus triggers</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> Switch menu</span>
+        <span><kbd>↓</kbd> / <kbd>Enter</kbd> Open &amp; enter panel</span>
+        <span><kbd>Esc</kbd> Close &amp; restore focus</span>
+      </div>
+    </section>
+
+    <section class="inspector-grid">
+      <article class="card" aria-labelledby="telemetry-title">
+        <div class="card-head">
+          <h2 id="telemetry-title">Live ARIA &amp; Keyboard State</h2>
+          <button type="button" class="btn-outline btn-sm" id="clear-log-btn">Clear Log</button>
+        </div>
+        <dl class="state-readout">
+          <div>
+            <dt>Active Panel</dt>
+            <dd id="state-panel">None</dd>
+          </div>
+          <div>
+            <dt>Trigger <code>aria-expanded</code></dt>
+            <dd id="state-expanded">false</dd>
+          </div>
+          <div>
+            <dt>Selected Route</dt>
+            <dd id="state-route">Overview</dd>
+          </div>
+        </dl>
+        <ul class="event-log" id="event-log" aria-live="polite"></ul>
+      </article>
+
+      <article class="card" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">Accessibility Engineering Notes</h2>
+        <ul class="notes-list">
+          <li><strong>No hover-only traps:</strong> Trigger buttons open via click, keyboard, or intentional pointer hover with a 140ms close grace timer.</li>
+          <li><strong>Escape returns focus:</strong> Pressing <code>Escape</code> closes any open mega menu and returns focus to its owning trigger button.</li>
+          <li><strong>Native mobile drawer:</strong> Uses a modal <code>&lt;dialog&gt;</code> below 900px for built-in focus trapping and backdrop dismissal.</li>
+          <li><strong>Reduced motion respected:</strong> Panel slide and chevron rotations turn off automatically when <code>prefers-reduced-motion: reduce</code> is active.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

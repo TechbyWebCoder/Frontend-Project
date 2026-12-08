@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Accessible image and content carousel powered by CSS scroll-snap, IntersectionObserver pagination dots, arrow buttons, keyboard shortcuts, and pointer swipe.">
+  <title>Scroll-Snap Carousel — Native CSS &amp; Touch Showcase</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('snap-carousel-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {
+        // Storage unavailable.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#carousel-region">Skip to carousel</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div>
+        <h1>CSS Scroll-Snap Carousel</h1>
+        <p class="subtitle">Zero-dependency carousel with <code>scroll-snap-type</code>, dots, arrows, and swipe</p>
+      </div>
+      <button type="button" class="btn-outline" id="theme-btn" aria-label="Cycle theme (current: system)">
+        Theme: <span id="theme-label">System</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section class="controls-bar" aria-label="Carousel display settings">
+      <div class="control-group">
+        <span class="control-label">Layout</span>
+        <div class="segmented" role="group" aria-label="Slide layout mode">
+          <button type="button" class="seg-btn is-active" data-view="single" aria-pressed="true">1-Up Feature</button>
+          <button type="button" class="seg-btn" data-view="rail" aria-pressed="false">Multi-Card Rail</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Snap Align</span>
+        <div class="segmented" role="group" aria-label="Snap alignment">
+          <button type="button" class="seg-btn is-active" data-align="center" aria-pressed="true">Center</button>
+          <button type="button" class="seg-btn" data-align="start" aria-pressed="false">Start</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <button type="button" class="btn-outline" id="autoplay-btn" aria-pressed="false">Auto-Play: Off</button>
+      </div>
+    </section>
+
+    <section
+      class="carousel-shell"
+      id="carousel-region"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Architectural Web Platform Highlights"
+      tabindex="0"
+    >
+      <div class="carousel-top">
+        <p class="slide-counter" id="slide-counter" aria-live="polite">Slide 1 of 6 — Kinetic Grid Studio</p>
+        <div class="arrow-controls">
+          <button type="button" class="arrow-btn" id="prev-btn" aria-label="Previous slide">&larr;</button>
+          <button type="button" class="arrow-btn" id="next-btn" aria-label="Next slide">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="carousel-track" id="carousel-track" data-view="single" data-align="center"></div>
+
+      <div class="carousel-bottom">
+        <div class="dots-nav" id="dots-nav" role="group" aria-label="Slide pagination"></div>
+      </div>
+    </section>
+
+    <section class="thumbs-section" aria-label="Slide thumbnails">
+      <div class="thumbs-grid" id="thumbs-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
